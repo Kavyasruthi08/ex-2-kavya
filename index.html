@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pet Adoption Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f4f4f4;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+    legend {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Header -->
+  <header>
+    <h1 style="text-align:center;">🐾 Pet Adoption Application 🐾</h1>
+    <p style="text-align:center;">Please fill out all fields to complete your application.</p>
+    <hr>
+  </header>
+
+  <!-- Main Form Section -->
+  <main>
+    <form action="/serverlogic" method="post">
+
+      <!-- Section 1: Personal Info -->
+      <section>
+        <fieldset>
+          <legend>👤 Personal Information</legend>
+
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required autofocus>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+
+          <label for="password">Create Password</label>
+          <input type="password" id="password" name="password" required minlength="6" maxlength="20" placeholder="At least 6 characters">
+
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="1234567890" pattern="[0-9]{10}" required>
+
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+
+          <label for="website">Your Website or Profile</label>
+          <input type="url" id="website" name="website" placeholder="https://example.com" required>
+
+          <label for="search">Search for pets</label>
+          <input type="search" id="search" name="search" placeholder="Search a breed or type" required>
+        </fieldset>
+      </section>
+
+      <!-- Section 2: Pet Preferences -->
+      <section>
+        <fieldset>
+          <legend>🐶 Pet Preferences</legend>
+
+          <label for="petType">Type of Pet</label>
+          <select id="petType" name="petType" required>
+            <option value="">-- Select --</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="rabbit">Rabbit</option>
+            <option value="parrot">Parrot</option>
+            <option value="hamster">Hamster</option>
+          </select>
+
+          <label>Preferred Gender</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="male" required> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+          </div>
+
+          <label>Pet Traits (Select all that apply)</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="trait_friendly" value="friendly"> Friendly</label>
+            <label><input type="checkbox" name="trait_active" value="active"> Active</label>
+            <label><input type="checkbox" name="trait_trained" value="trained"> Trained</label>
+            <label><input type="checkbox" name="trait_kid_friendly" value="kid-friendly"> Kid Friendly</label>
+          </div>
+
+          <label for="petcount">Number of Pets to Adopt</label>
+          <input type="number" id="petcount" name="petcount" min="1" max="5" required>
+        </fieldset>
+      </section>
+
+      <!-- Section 3: About the Applicant -->
+      <section>
+        <fieldset>
+          <legend>📝 About You</legend>
+
+          <label for="reason">Why do you want to adopt a pet?</label>
+          <textarea id="reason" name="reason" rows="4" placeholder="Write your reason here..." required></textarea>
+
+          <label for="file">Upload your ID proof (PDF or Image)</label>
+          <input type="file" id="file" name="file" accept=".pdf, image/*" required>
+<label for="progress">Application Progress</label>
+<progress id="progress" value="100" max="100"></progress> 100% Complete
+
+        </fieldset>
+      </section>
+
+      <!-- Section 4: Form Submission -->
+      <section>
+        <div class="btn-group">
+          <input type="submit" value="Submit Application">
+          <input type="reset" value="Reset Form">
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- Page Footer -->
+  <footer style="text-align:center; margin-top:30px;">
+    <hr>
+    <p>© 2025 PetCare Foundation | All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
